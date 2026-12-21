@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
   <!-- 임시 그림: 린넨 티매트 -->
-  <rect width="400" height="400" fill="#ecefe8"/>
-  <g fill="none" stroke="#7a5c45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="400" height="400" fill="#e3eaf1"/>
+  <g transform="translate(200 200) scale(1.3) translate(-200 -167)" fill="none" stroke="#365d85" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
     <rect x="128" y="120" width="144" height="56" rx="10"/><rect x="128" y="176" width="144" height="56" rx="10"/><line x1="148" y1="148" x2="252" y2="148"/><line x1="148" y1="204" x2="252" y2="204"/>
   </g>
-  <text x="200" y="330" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="24" fill="#2b2623">린넨 티매트</text>
 </svg>

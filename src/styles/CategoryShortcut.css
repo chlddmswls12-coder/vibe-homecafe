@@ -1,0 +1,65 @@
+/* 카테고리 바로가기 — 색·글꼴·간격은 theme.css 변수만 쓴다. 바깥 여백은 global.css 의 .section 이 맡는다 */
+
+/* 넓은 화면: 4개 가로 */
+.category-shortcut__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+}
+
+.category-shortcut__item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg) var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.category-shortcut__item:hover {
+  border-color: var(--color-primary);
+  color: var(--color-accent);
+}
+
+.category-shortcut__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--space-2xl) + var(--space-xs));
+  height: calc(var(--space-2xl) + var(--space-xs));
+  border-radius: 50%;
+  background: var(--color-secondary);
+  color: var(--color-accent);
+}
+
+.category-shortcut__name {
+  font-size: var(--text-md);
+  font-weight: 600;
+  word-break: keep-all;
+}
+
+/* 좁은 화면(휴대폰): 2개씩 두 줄 */
+@media (max-width: 768px) {
+  .category-shortcut__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .category-shortcut__item {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .category-shortcut__name {
+    font-size: var(--text-sm);
+  }
+}

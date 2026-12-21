@@ -1,18 +1,7 @@
-/* 이용 안내 — 색·글꼴·간격은 theme.css 변수만 쓴다 */
+/* 이용 안내 — 색·글꼴·간격은 theme.css 변수만 쓴다. 바깥 여백과 제목은 global.css 의 .section, .section-title 이 맡는다 */
 .usage-guide {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: var(--space-2xl) var(--space-lg);
   font-family: var(--font-body);
   color: var(--color-text);
-}
-
-.usage-guide__title {
-  margin: 0 0 var(--space-xl);
-  font-family: var(--font-title);
-  font-size: var(--text-xl);
-  font-weight: 700;
-  text-align: center;
 }
 
 /* 넓은 화면: 3단계를 가로로 */
@@ -63,10 +52,6 @@
 
 /* 좁은 화면(휴대폰): 3단계를 세로로 */
 @media (max-width: 768px) {
-  .usage-guide {
-    padding: var(--space-xl) var(--space-md);
-  }
-
   .usage-guide__steps {
     grid-template-columns: 1fr;
     gap: var(--space-sm);

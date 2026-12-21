@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
   <!-- 임시 그림: 스톤웨어 머그컵 -->
-  <rect width="400" height="400" fill="#f3ece4"/>
-  <g fill="none" stroke="#7a5c45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="400" height="400" fill="#e3eaf1"/>
+  <g transform="translate(200 200) scale(1.3) translate(-200 -167)" fill="none" stroke="#365d85" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
     <ellipse cx="200" cy="212" rx="86" ry="16"/><path d="M134 150 H266 A66 58 0 0 1 134 150 Z"/>
   </g>
-  <text x="200" y="330" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="24" fill="#2b2623">스톤웨어 머그컵</text>
 </svg>

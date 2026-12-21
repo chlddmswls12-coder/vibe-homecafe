@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- 임시 그림: 드라이플라워 미니 화병 -->
+  <rect width="400" height="400" fill="#e3eaf1"/>
+  <g transform="translate(200 200) scale(1.3) translate(-200 -167)" fill="none" stroke="#365d85" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M178 246 C152 232 152 194 182 176 V156 H218 V176 C248 194 248 232 222 246 Z"/><path d="M192 156 C188 128 176 110 162 100"/><line x1="200" y1="156" x2="200" y2="92"/><path d="M208 156 C212 128 224 110 238 100"/><circle cx="160" cy="96" r="7"/><circle cx="200" cy="86" r="7"/><circle cx="240" cy="96" r="7"/>
+  </g>
+</svg>

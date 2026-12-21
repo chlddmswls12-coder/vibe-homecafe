@@ -9,10 +9,37 @@ body {
   background: var(--color-bg);
 }
 
+/* 메인 화면의 내용 영역. 마지막 영역과 footer 사이 간격을 여기서 한 번만 준다. */
 .home {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
+  padding-bottom: var(--space-2xl);
+}
+
+/* 메인 영역 공통 틀: 위쪽 여백만 주어 영역 사이 간격이 항상 같게 한다. */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-lg) 0;
+}
+
+/* 메인 영역 공통 제목 */
+.section-title {
+  margin: 0 0 var(--space-xl);
+  font-family: var(--font-title);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .home {
+    padding-bottom: var(--space-xl);
+  }
+
+  .section {
+    padding: var(--space-xl) var(--space-md) 0;
+  }
+
+  .section-title {
+    margin-bottom: var(--space-lg);
+  }
 }

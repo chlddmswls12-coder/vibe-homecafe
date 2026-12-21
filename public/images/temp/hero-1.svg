@@ -1,26 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" width="1600" height="600" preserveAspectRatio="xMidYMid slice">
   <!-- 임시 그림: 홈카페로그 hero 배경 (깔끔한 / 모던한 / 느낌있는) -->
-  <rect width="1600" height="600" fill="#f5efe8"/>
+  <!-- 시안 '도시 속 작은 카페' 색만 쓴다: #8099B2 / #E3EAF1 / #F8F9FB / #252D38 / #365D85 -->
+  <rect width="1600" height="600" fill="#e3eaf1"/>
 
   <!-- 부드러운 색 면 -->
-  <path d="M900 0 H1600 V600 H1050 C980 480 1010 320 940 200 C900 130 880 60 900 0 Z" fill="#ead9c8"/>
-  <circle cx="1320" cy="250" r="190" fill="#dcc3ab"/>
-  <circle cx="1120" cy="470" r="110" fill="#e9e3d6"/>
-  <circle cx="1500" cy="520" r="70" fill="#c9a98c" opacity="0.6"/>
+  <path d="M900 0 H1600 V600 H1050 C980 480 1010 320 940 200 C900 130 880 60 900 0 Z" fill="#8099b2" opacity="0.18"/>
+  <circle cx="1320" cy="250" r="190" fill="#8099b2" opacity="0.45"/>
+  <circle cx="1120" cy="470" r="110" fill="#f8f9fb" opacity="0.7"/>
+  <circle cx="1500" cy="520" r="70" fill="#8099b2" opacity="0.5"/>
 
   <!-- 단순한 도형: 잔과 받침 느낌 -->
-  <ellipse cx="1320" cy="400" rx="150" ry="22" fill="#b89474" opacity="0.45"/>
-  <rect x="1225" y="250" width="190" height="140" rx="20" fill="#fbf8f4"/>
-  <path d="M1415 290 a42 42 0 0 1 0 84" fill="none" stroke="#fbf8f4" stroke-width="16" stroke-linecap="round"/>
-  <rect x="1245" y="270" width="150" height="14" rx="7" fill="#8a6a52" opacity="0.35"/>
+  <ellipse cx="1320" cy="400" rx="150" ry="22" fill="#365d85" opacity="0.3"/>
+  <rect x="1225" y="250" width="190" height="140" rx="20" fill="#f8f9fb"/>
+  <path d="M1415 290 a42 42 0 0 1 0 84" fill="none" stroke="#f8f9fb" stroke-width="16" stroke-linecap="round"/>
+  <rect x="1245" y="270" width="150" height="14" rx="7" fill="#365d85" opacity="0.35"/>
 
   <!-- 김 모양의 가는 선 -->
-  <path d="M1280 230 c-14 -26 14 -40 0 -66" fill="none" stroke="#b89474" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
-  <path d="M1325 220 c-14 -26 14 -40 0 -66" fill="none" stroke="#b89474" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
-  <path d="M1370 230 c-14 -26 14 -40 0 -66" fill="none" stroke="#b89474" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <path d="M1280 230 c-14 -26 14 -40 0 -66" fill="none" stroke="#365d85" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M1325 220 c-14 -26 14 -40 0 -66" fill="none" stroke="#365d85" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M1370 230 c-14 -26 14 -40 0 -66" fill="none" stroke="#365d85" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
 
   <!-- 작은 점 장식 -->
-  <circle cx="1010" cy="110" r="8" fill="#c9a98c"/>
-  <circle cx="1045" cy="140" r="5" fill="#c9a98c" opacity="0.7"/>
-  <circle cx="1530" cy="110" r="10" fill="#fbf8f4"/>
+  <circle cx="1010" cy="110" r="8" fill="#8099b2"/>
+  <circle cx="1045" cy="140" r="5" fill="#8099b2" opacity="0.7"/>
+  <circle cx="1530" cy="110" r="10" fill="#f8f9fb"/>
 </svg>

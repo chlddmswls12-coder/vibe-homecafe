@@ -5,8 +5,18 @@
   --header-point: var(--color-accent);
   --header-line: var(--color-line);
 
+  /* 스크롤해도 화면 위에 고정 */
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background: var(--color-bg);
   border-bottom: 1px solid var(--header-line);
+  transition: box-shadow 0.25s;
+}
+
+/* 스크롤을 내렸을 때: 아래쪽 옅은 그림자 */
+.header--scrolled {
+  box-shadow: 0 var(--space-2xs) var(--space-md) color-mix(in srgb, var(--color-text) 8%, transparent);
 }
 
 .header button {
@@ -18,20 +28,30 @@
   cursor: pointer;
 }
 
-/* 위 작은 줄: 유틸 메뉴 */
+/* 위 작은 줄: 유틸 메뉴. 스크롤을 내리면 높이가 0 으로 접힌다 */
+.header__util-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.25s, opacity 0.25s;
+}
+
+.header--scrolled .header__util-wrap {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
 .header__util {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 8px 24px 0;
-  display: flex;
-  justify-content: flex-end;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .header__util-list {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xs) var(--space-lg) 0;
   display: flex;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
+  justify-content: flex-end;
+  gap: var(--space-md);
   list-style: none;
 }
 
@@ -48,10 +68,10 @@
 .header__main {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 12px 24px 16px;
+  padding: var(--space-sm) var(--space-lg) var(--space-md);
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: var(--space-lg);
   color: var(--header-text);
 }
 
@@ -61,16 +81,20 @@
   font-family: var(--font-title);
   letter-spacing: -0.5px;
   white-space: nowrap;
+  /* 로고는 링크(a)라서 밑줄과 파란 글자를 없앤다 */
+  color: inherit;
+  text-decoration: none;
 }
 
 .header__nav {
   flex: 1;
 }
 
+/* 카테고리 메뉴 항목 사이 간격 32px */
 .header__nav-list {
   display: flex;
   justify-content: center;
-  gap: 32px;
+  gap: var(--space-lg2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -80,25 +104,27 @@
   font-size: 15px;
   font-weight: 500;
   white-space: nowrap;
-  padding: 4px 0;
+  padding: var(--space-2xs) 0;
   border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
 }
 
+/* 마우스를 올리면 주 색 */
 .header__nav-link:hover {
-  color: var(--header-point);
+  color: var(--color-primary);
   border-bottom-color: var(--color-primary);
 }
 
 .header__icons {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-sm);
 }
 
 .header__icon {
   position: relative;
   display: flex;
-  padding: 4px;
+  padding: var(--space-2xs);
 }
 
 .header__icon:hover {
@@ -111,7 +137,7 @@
   right: -6px;
   min-width: 16px;
   height: 16px;
-  padding: 0 4px;
+  padding: 0 var(--space-2xs);
   border-radius: 8px;
   background: var(--header-text);
   color: var(--color-on-dark);
@@ -120,35 +146,116 @@
   text-align: center;
 }
 
-/* 휴대폰: 카테고리 메뉴를 아래 줄로 내리고 옆으로 밀어 보기 */
-@media (max-width: 768px) {
-  .header__util {
-    padding: 8px 16px 0;
+/* 햄버거 버튼과 휴대폰 메뉴(drawer)는 넓은 화면에서는 숨긴다 */
+.header__menu-button,
+.header__backdrop,
+.header__drawer {
+  display: none;
+}
+
+/* 휴대폰(767px 이하): 로고와 아이콘만 남기고, 카테고리·유틸 메뉴는 햄버거 버튼 안으로 */
+@media (max-width: 767px) {
+  .header__util-wrap,
+  .header__nav {
+    display: none;
   }
 
   .header__main {
-    flex-wrap: wrap;
     justify-content: space-between;
-    padding: 10px 16px 12px;
-    gap: 12px;
+    padding: var(--space-sm) var(--space-md);
+    gap: var(--space-sm);
   }
 
   .header__logo {
     font-size: 20px;
   }
 
-  .header__nav {
-    order: 3;
-    flex-basis: 100%;
-    overflow-x: auto;
+  .header__menu-button {
+    display: flex;
   }
 
-  .header__nav-list {
-    justify-content: flex-start;
-    gap: 20px;
+  /* drawer 바깥의 어두운 배경 */
+  .header__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-text) 40%, transparent);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
   }
 
-  .header__nav-link {
-    font-size: 14px;
+  .header__backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* 오른쪽에서 밀려 나오는 메뉴 */
+  .header__drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(80vw, 320px);
+    padding: var(--space-sm) var(--space-lg) var(--space-lg);
+    background: var(--color-bg);
+    color: var(--header-text);
+    overflow-y: auto;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s, visibility 0.3s;
+  }
+
+  .header__drawer.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .header__drawer-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: var(--space-md);
+  }
+
+  /* 위: 카테고리 메뉴 */
+  .header__drawer-category,
+  .header__drawer-util {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .header .header__drawer-category-link {
+    width: 100%;
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--header-line);
+    text-align: left;
+    font-family: var(--font-title);
+    font-size: var(--text-md);
+    font-weight: 600;
+  }
+
+  .header .header__drawer-category-link:hover {
+    color: var(--color-primary);
+  }
+
+  /* 아래: 유틸 메뉴 */
+  .header__drawer-util {
+    margin-top: auto;
+    padding-top: var(--space-lg);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  .header .header__drawer-util-link {
+    font-size: var(--text-sm);
+    color: var(--header-sub);
+  }
+
+  .header .header__drawer-util-link:hover {
+    color: var(--header-text);
   }
 }

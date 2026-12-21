@@ -9,8 +9,8 @@ const steps = [
 
 function UsageGuide() {
   return (
-    <section className="usage-guide" aria-labelledby="usage-guide-title">
-      <h2 id="usage-guide-title" className="usage-guide__title">
+    <section className="section usage-guide" aria-labelledby="usage-guide-title">
+      <h2 id="usage-guide-title" className="section-title">
         이용 안내
       </h2>
       <ol className="usage-guide__steps">

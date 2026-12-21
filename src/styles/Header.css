@@ -1,11 +1,11 @@
-/* 분위기: 깔끔한 / 모던한 / 느낌있는 — 흰 배경, 아래쪽 얇은 선, 차분한 커피색 포인트 */
+/* 분위기: 깔끔한 / 모던한 / 느낌있는 — 색과 글꼴은 theme.css 변수를 쓴다 */
 .header {
-  --header-text: #2b2623;
-  --header-sub: #8a817a;
-  --header-point: #7a5c45;
-  --header-line: #e8e4df;
+  --header-text: var(--color-text);
+  --header-sub: var(--color-text-sub);
+  --header-point: var(--color-accent);
+  --header-line: var(--color-line);
 
-  background: #fff;
+  background: var(--color-bg);
   border-bottom: 1px solid var(--header-line);
 }
 
@@ -58,6 +58,7 @@
 .header__logo {
   font-size: 22px;
   font-weight: 700;
+  font-family: var(--font-title);
   letter-spacing: -0.5px;
   white-space: nowrap;
 }
@@ -85,7 +86,7 @@
 
 .header__nav-link:hover {
   color: var(--header-point);
-  border-bottom-color: var(--header-point);
+  border-bottom-color: var(--color-primary);
 }
 
 .header__icons {
@@ -113,7 +114,7 @@
   padding: 0 4px;
   border-radius: 8px;
   background: var(--header-text);
-  color: #fff;
+  color: var(--color-on-dark);
   font-size: 10px;
   line-height: 16px;
   text-align: center;

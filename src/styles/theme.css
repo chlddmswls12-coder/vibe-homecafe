@@ -1,0 +1,39 @@
+/* 시안: 도시 속 작은 카페 — 사이트 전체의 색과 글꼴은 여기서만 바꾼다. (docs/brief.md '색과 글꼴' 참고) */
+
+/* Pretendard 는 Google Fonts 에 없어서, Pretendard 공식 배포 주소(jsDelivr)에서 불러온다. */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+:root {
+  /* 시안 색 5개 */
+  --color-primary: #8099b2;   /* 주 색 */
+  --color-secondary: #e3eaf1; /* 보조 색 */
+  --color-bg: #f8f9fb;        /* 배경 */
+  --color-text: #252d38;      /* 글자 */
+  --color-accent: #365d85;    /* 강조 */
+
+  /* 시안 색에서 만든 보조 값 */
+  --color-text-sub: color-mix(in srgb, var(--color-text) 65%, var(--color-bg)); /* 흐린 글자 */
+  --color-line: var(--color-secondary);  /* 얇은 선 */
+  --color-on-dark: var(--color-bg);      /* 진한 바탕 위 글자 */
+
+  /* 글꼴 */
+  --font-title: 'Pretendard Variable', Pretendard, system-ui, 'Malgun Gothic', sans-serif;
+  --font-body: 'Pretendard Variable', Pretendard, system-ui, 'Malgun Gothic', sans-serif;
+
+  /* 글자 크기 */
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+
+  /* 간격 */
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* 모서리 둥글기 */
+  --radius: 12px;
+}

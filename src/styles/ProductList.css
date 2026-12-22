@@ -13,10 +13,41 @@
 }
 
 .product-card {
+  position: relative;
   color: var(--color-text);
 }
 
-/* 상품 상세 화면이 아직 없어서, 눌러질 것처럼 보이는 hover 확대 효과는 넣지 않는다 */
+/* 상품명 버튼: 글자 모양은 그대로 두고, 누르는 영역만 ::after 로 card 전체에 펼친다 */
+.product-card__button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  word-break: inherit;
+  cursor: pointer;
+}
+
+.product-card__button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+/* 키보드 초점은 card 전체 테두리로 보여 준다 */
+.product-card__button:focus-visible {
+  outline: none;
+}
+
+.product-card__button:focus-visible::after {
+  outline: 2px solid var(--color-accent);
+  outline-offset: var(--space-2xs);
+}
+
 .product-card__image {
   aspect-ratio: 1 / 1;
   overflow: hidden;
@@ -46,6 +77,14 @@
   color: var(--color-accent);
 }
 
+/* 할인 상품의 정가: 작고 흐리게, 줄을 긋는다 */
+.product-card__original-price {
+  margin-right: var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-text-sub);
+}
+
 /* 휴대폰: 2열 */
 @media (max-width: 768px) {
   .product-list__grid {
@@ -56,5 +95,9 @@
   .product-card__name,
   .product-card__price {
     font-size: 14px;
+  }
+
+  .product-card__original-price {
+    font-size: var(--text-xs);
   }
 }

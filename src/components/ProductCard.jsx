@@ -8,7 +8,7 @@ function ProductCard({ product }) {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const openButtonRef = useRef(null)
 
-  // 배포 주소(base: /vibe-hankan/)에서도 보이도록 BASE_URL 을 붙인다.
+  // 배포 주소(base: /vibe-homecafe/)에서도 보이도록 BASE_URL 을 붙인다.
   const imageSrc = `${import.meta.env.BASE_URL}${product.image}`
   const hasSale = product.salePrice != null && product.salePrice < product.price
 

@@ -4,25 +4,25 @@ import '../styles/HeroBanner.css'
 // 버튼을 누르면 이동할 위치 이름. 메인의 '베스트' 영역에 id="product-list" 가 붙어 있다.
 const PRODUCT_LIST_ID = 'product-list'
 
-// 배포 주소(base: /vibe-hankan/)에서도 보이도록 BASE_URL 을 붙인다.
+// 배포 주소(base: /vibe-homecafe/)에서도 보이도록 BASE_URL 을 붙인다.
 const imagePath = (name) => `${import.meta.env.BASE_URL}images/hero/${name}`
 
 // 슬라이드 3장. title 은 줄 단위로 나눠 두고 화면에서 줄바꿈한다.
 const slides = [
   {
-    image: imagePath('hero1.png'),
+    image: imagePath('hero1.webp'),
     title: ['가장 가까운 카페,', '나의 공간'],
     desc: '일상에 작은 여유를 더하는 홈카페 아이템을 만나보세요.',
     button: '홈카페 둘러보기',
   },
   {
-    image: imagePath('hero2.png'),
+    image: imagePath('hero2.webp'),
     title: ['취향을 담은', '일상의 한 잔'],
     desc: '컵부터 커피용품까지, 나만의 홈카페를 완성하는 셀렉션.',
     button: '컬렉션 만나보기',
   },
   {
-    image: imagePath('hero3.png'),
+    image: imagePath('hero3.webp'),
     title: ['평범한 하루를', '조금 더 특별하게'],
     desc: '좋아하는 물건으로 채워가는 기분 좋은 일상.',
     button: '취향 발견하기',
